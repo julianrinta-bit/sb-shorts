@@ -2,70 +2,85 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SolarBalls Shorts</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap">
 <style>
-:root{--am:#F8C008;--na:#E07B00;--ro:#C01818;--ve:#1A6B4A;--ink:#121010;--gy:#8A8077;--line:#121010}
+:root{--am:#F8C008;--na:#E07B00;--ro:#C01818;--ve:#1A6B4A;--ink:#121010;--gy:#857C73}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#211f1d;font-family:Figtree,system-ui,-apple-system,sans-serif;color:var(--ink);
      padding:10px;display:flex;flex-direction:column;gap:10px;align-items:center}
-
-/* a real 16:9 slide, 1280x720 design units, scaled by container query */
-.slide{width:100%;max-width:1280px;aspect-ratio:16/9;background:#fff;border:3px solid var(--line);
+.slide{width:100%;max-width:1280px;aspect-ratio:16/9;background:#fff;border:3px solid var(--ink);
        container-type:inline-size;position:relative;overflow:hidden}
-.in{position:absolute;inset:0;padding:3.1cqw 3.4cqw;display:flex;flex-direction:column}
+.in{position:absolute;inset:0;padding:3cqw 3.4cqw;display:flex;flex-direction:column}
 .eye{font-size:1.15cqw;font-weight:900;letter-spacing:.16cqw;text-transform:uppercase;color:var(--gy)}
-h1{font-size:6.6cqw;font-weight:900;line-height:.98;letter-spacing:-.22cqw}
-h2{font-size:3.5cqw;font-weight:900;line-height:1.04;letter-spacing:-.11cqw;margin:.9cqw 0 1.6cqw}
-.pg{position:absolute;right:3.4cqw;bottom:2.4cqw;font-size:1.1cqw;font-weight:800;color:var(--gy)}
-.sub{font-size:1.8cqw;font-weight:700;line-height:1.3;color:#4F4A45}
-.sub b{font-weight:900;color:var(--ink)}
+h1{font-size:6.4cqw;font-weight:900;line-height:.98;letter-spacing:-.22cqw}
+h2{font-size:3.4cqw;font-weight:900;line-height:1.04;letter-spacing:-.11cqw;margin:.7cqw 0 1.4cqw}
+.pg{position:absolute;right:3.4cqw;bottom:2.3cqw;font-size:1.1cqw;font-weight:800;color:var(--gy)}
 .mid{flex:1;display:flex;align-items:center;min-height:0}
+.foot{font-size:1.25cqw;font-weight:700;color:#55504A;line-height:1.3;margin-top:1.1cqw}
+.foot b{font-weight:900;color:var(--ink)}
 
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{text-align:left;font-size:1.1cqw;font-weight:900;letter-spacing:.12cqw;text-transform:uppercase;
-   color:var(--gy);padding:.7cqw .9cqw;border-bottom:.25cqw solid var(--line);white-space:nowrap}
-td{padding:.85cqw .9cqw;border-bottom:.16cqw solid #D9D4CC;vertical-align:middle;
-   font-size:1.65cqw;line-height:1.24}
+th{text-align:left;font-size:1.05cqw;font-weight:900;letter-spacing:.12cqw;text-transform:uppercase;
+   color:var(--gy);padding:.6cqw .8cqw;border-bottom:.22cqw solid var(--ink);white-space:nowrap}
+td{padding:.8cqw;border-bottom:.14cqw solid #DAD5CD;vertical-align:middle;font-size:1.6cqw;line-height:1.22}
 tr:last-child td{border-bottom:0}
-td.k{font-size:1.1cqw;font-weight:900;letter-spacing:.1cqw;text-transform:uppercase;color:var(--gy);
-     width:15%;white-space:nowrap}
-.strike{color:var(--ro);text-decoration:line-through;text-decoration-thickness:.14cqw}
-.newt{font-weight:900;font-size:1.95cqw;line-height:1.14}
-.chip{background:var(--am);font-weight:900;font-size:2.3cqw;letter-spacing:-.06cqw;
-      padding:.12em .3em;display:inline-block;line-height:1.05}
-.num{font-weight:900;font-size:2.1cqw}
+td.k{font-size:1.05cqw;font-weight:900;letter-spacing:.1cqw;text-transform:uppercase;color:var(--gy);
+     width:16%;white-space:nowrap}
+.old{color:var(--ro);text-decoration:line-through;text-decoration-thickness:.13cqw}
+.new{font-weight:900;font-size:1.9cqw;line-height:1.12}
+.chip{background:var(--am);font-weight:900;font-size:2.2cqw;padding:.1em .28em;display:inline-block;line-height:1.06}
+.n{font-weight:900;font-size:2cqw}
 
-/* video slide: two covers + table */
-.vlay{display:flex;gap:2.6cqw;flex:1;min-height:0;align-items:stretch}
-.covcol{display:flex;gap:1.6cqw;flex-shrink:0}
-.cov{display:flex;flex-direction:column;gap:.7cqw;width:13.2cqw}
-.cov img{width:100%;aspect-ratio:9/16;object-fit:cover;border:.25cqw solid var(--line);display:block}
-.cov .cl{font-size:1.05cqw;font-weight:900;letter-spacing:.11cqw;text-transform:uppercase;color:var(--gy)}
-.ph{width:100%;aspect-ratio:9/16;border:.25cqw dashed var(--line);display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:.8cqw;padding:1cqw;text-align:center;background:#FAF8F4}
-.ph .t{font-size:1.15cqw;font-weight:900;letter-spacing:.1cqw;text-transform:uppercase;color:var(--gy)}
-.ph .d{font-size:1.3cqw;font-weight:700;line-height:1.25;color:#4F4A45}
-.tbl{flex:1;min-width:0;display:flex;align-items:center}
+/* flow map */
+.flow{display:flex;align-items:stretch;gap:0;width:100%}
+.step{flex:1;border:.28cqw solid var(--ink);padding:1.3cqw 1.1cqw;display:flex;flex-direction:column;
+      gap:.5cqw;justify-content:center;text-align:center}
+.step .q{font-size:4.6cqw;font-weight:900;line-height:.95;letter-spacing:-.2cqw}
+.step .w{font-size:1.25cqw;font-weight:800;line-height:1.2}
+.arr{display:flex;flex-direction:column;justify-content:center;align-items:center;width:12cqw;padding:0 .7cqw;gap:.5cqw}
+.arr .lbl{font-size:1.1cqw;font-weight:800;line-height:1.2;text-align:center;color:#55504A}
+.arr .a{font-size:2.4cqw;font-weight:900;line-height:1;color:var(--ro)}
 
-.three{display:flex;gap:2cqw;flex:1;align-items:center}
-.tc{flex:1;display:flex;gap:1.4cqw;align-items:center}
-.tc img{width:8.6cqw;aspect-ratio:9/16;object-fit:cover;border:.25cqw solid var(--line)}
-.tc .n{font-size:4.2cqw;font-weight:900;line-height:1;letter-spacing:-.18cqw}
-.tc .l{font-size:1.4cqw;font-weight:800;line-height:1.18;margin-top:.5cqw}
+/* idea map */
+.map{display:flex;gap:1.6cqw;align-items:center;width:100%}
+.ins{display:flex;flex-direction:column;gap:1cqw;width:34cqw;flex-shrink:0}
+.ins .b{border-left:.5cqw solid var(--ink);padding:.6cqw 0 .6cqw 1cqw}
+.ins .t{font-size:1.05cqw;font-weight:900;letter-spacing:.12cqw;text-transform:uppercase}
+.ins .d{font-size:1.5cqw;font-weight:700;line-height:1.2;margin-top:.25cqw}
+.ins .d b{font-weight:900}
+.toarr{font-size:3cqw;font-weight:900;color:var(--ink)}
+.out{flex:1;display:flex;flex-direction:column;gap:1cqw}
+.out .ttl{border:.3cqw solid var(--ink);background:var(--am);padding:1.3cqw;
+          font-size:2.5cqw;font-weight:900;line-height:1.05;letter-spacing:-.08cqw}
+.out .exp{border:.3cqw solid var(--ink);padding:1.1cqw 1.3cqw}
+.out .exp .t{font-size:1.05cqw;font-weight:900;letter-spacing:.12cqw;text-transform:uppercase;color:var(--gy)}
+.out .exp .d{font-size:1.7cqw;font-weight:800;line-height:1.2;margin-top:.3cqw}
+
+.cov3{display:flex;gap:2cqw;width:100%;align-items:center}
+.c3{flex:1;display:flex;gap:1.3cqw;align-items:center}
+.c3 img{width:8.2cqw;aspect-ratio:9/16;object-fit:cover;border:.25cqw solid var(--ink)}
+.c3 .q{font-size:3.8cqw;font-weight:900;line-height:1;letter-spacing:-.16cqw}
+.c3 .w{font-size:1.3cqw;font-weight:800;line-height:1.18;margin-top:.4cqw}
 .bad{color:var(--ro)}
 
-.big{font-size:9cqw;font-weight:900;line-height:.86;letter-spacing:-.4cqw}
-.duo{display:flex;gap:4cqw;width:100%}
-.duo>div{flex:1}
+.vlay{display:flex;gap:2.4cqw;flex:1;min-height:0;align-items:center}
+.covs{display:flex;gap:1.4cqw;flex-shrink:0}
+.cov{display:flex;flex-direction:column;gap:.6cqw;width:12.6cqw}
+.cov img{width:100%;aspect-ratio:9/16;object-fit:cover;border:.25cqw solid var(--ink);display:block}
+.cov .cl{font-size:1cqw;font-weight:900;letter-spacing:.11cqw;text-transform:uppercase;color:var(--gy)}
+.ph{width:100%;aspect-ratio:9/16;border:.25cqw dashed var(--ink);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:.7cqw;padding:1cqw;text-align:center;background:#FAF8F4}
+.ph .t{font-size:1.1cqw;font-weight:900;letter-spacing:.1cqw;text-transform:uppercase;color:var(--gy)}
+.ph .d{font-size:1.25cqw;font-weight:700;line-height:1.25;color:#4F4A45}
+.tbl{flex:1;min-width:0}
 
-.vgrid{display:flex;gap:3cqw;flex:1;align-items:center}
-.venn{width:26cqw;flex-shrink:0}
-.pur{display:inline-block;font-size:1.1cqw;font-weight:900;letter-spacing:.17cqw;text-transform:uppercase;
-     color:#fff;padding:.45cqw 1cqw;align-self:flex-start}
-.strip{border:.35cqw solid var(--ro);background:var(--ro);color:#fff;padding:2.2cqw;
-       font-size:2.5cqw;font-weight:900;line-height:1.16;letter-spacing:-.07cqw}
-.note{font-size:1.25cqw;font-weight:600;color:#5A554F;line-height:1.3;margin-top:1.1cqw}
-.note b{font-weight:900;color:var(--ink)}
+.time{display:flex;width:100%;border:.28cqw solid var(--ink)}
+.tstep{flex:1;border-right:.28cqw solid var(--ink);padding:1.3cqw}
+.tstep:last-child{border-right:0}
+.tstep .d{font-size:1.9cqw;font-weight:900;letter-spacing:-.05cqw}
+.tstep .w{font-size:1.35cqw;font-weight:700;line-height:1.25;margin-top:.5cqw}
+.rule{border:.3cqw solid var(--ro);background:var(--ro);color:#fff;padding:1.5cqw 1.8cqw;
+      font-size:1.95cqw;font-weight:900;line-height:1.2;margin-top:1.4cqw}
 </style></head><body>
 
 <!-- 1 -->
@@ -73,54 +88,57 @@ td.k{font-size:1.1cqw;font-weight:900;letter-spacing:.1cqw;text-transform:upperc
   <div class="eye">December 2026</div>
   <div class="mid"><div>
     <h1>SolarBalls Shorts</h1>
-    <div class="sub" style="font-size:2.4cqw;margin-top:1.4cqw">Six covers to change. Three pieces to make.</div>
+    <div style="font-size:2.3cqw;font-weight:800;margin-top:1.3cqw">Six thumbnails to change. Three videos to make next.</div>
   </div></div>
 </div></div>
 
-<!-- 2 -->
+<!-- 2 · THE MAP -->
 <div class="slide"><div class="in">
-  <div class="eye">Where short views come from</div>
-  <div class="mid"><div class="duo">
-    <div><div class="big" style="color:var(--ve)">57%</div>
-      <div class="sub" style="margin-top:1cqw">arrive where the <b>cover is visible</b><br>channel page, search, suggested, playlists</div></div>
-    <div><div class="big" style="color:#C4BDB3">15%</div>
-      <div class="sub" style="margin-top:1cqw">arrive through the <b>Shorts feed</b></div></div>
+  <div class="eye">How we picked the six</div>
+  <div class="mid"><div class="flow">
+    <div class="step"><div class="q">51</div><div class="w">short videos<br>on the channel</div></div>
+    <div class="arr"><div class="lbl">We looked at<br>every thumbnail</div><div class="a">&#9654;</div></div>
+    <div class="step" style="border-color:var(--ro)"><div class="q bad">13</div><div class="w">have an old subtitle<br>frozen inside them</div></div>
+    <div class="arr"><div class="lbl">Keep the ones<br>people still watch<br>today</div><div class="a">&#9654;</div></div>
+    <div class="step" style="border-color:var(--ro)"><div class="q bad">6</div><div class="w">still get views,<br>and get them where<br>the thumbnail shows</div></div>
+    <div class="arr"><div class="lbl">We can draw<br>3 new thumbnails<br>this week</div><div class="a">&#9654;</div></div>
+    <div class="step" style="border-color:var(--ve)"><div class="q">3+3</div><div class="w">3 get a new thumbnail<br>3 get a new title only</div></div>
   </div></div>
-  <div class="note">Measured inside the channel, 90 days to 3 December 2026.</div>
+  <div class="foot"><b>Why thumbnails at all:</b> 57 out of every 100 views of a short arrive on the channel page, in search, in suggested or in a playlist. In all of those, people see the thumbnail before they click. Only 15 out of 100 arrive in the Shorts feed.</div>
   <div class="pg">2</div>
 </div></div>
 
-<!-- 3 -->
+<!-- 3 · the score explained -->
 <div class="slide"><div class="in">
-  <div class="eye">All 51 content shorts, grouped by what their cover is</div>
-  <div class="three">
-    <div class="tc"><img src="img/a03H6pc8xLA.jpg" alt="Cover made on purpose">
-      <div><div class="n" style="color:var(--ve)">1.26</div><div class="l">Made on purpose<br>20 shorts</div></div></div>
-    <div class="tc"><img src="img/E4ZQYtZGEZw.jpg" alt="Clean frame from the video">
-      <div><div class="n">1.08</div><div class="l">A frame from the video<br>15 shorts</div></div></div>
-    <div class="tc"><img src="img/K2awhoK7g-8.jpg" alt="Frame with a frozen subtitle">
-      <div><div class="n bad">0.76</div><div class="l bad">A frame with a frozen subtitle<br>13 shorts</div></div></div>
-  </div>
-  <div class="note">1.00 is what was normal for that piece's moment. <b>All six below are in the third group.</b></div>
+  <div class="eye">The 51 thumbnails, in three kinds</div>
+  <div class="mid"><div class="cov3">
+    <div class="c3"><img src="img/a03H6pc8xLA.jpg" alt="Thumbnail made on purpose">
+      <div><div class="q" style="color:var(--ve)">1.26</div><div class="w">Made on purpose<br><span style="color:var(--gy)">20 videos</span></div></div></div>
+    <div class="c3"><img src="img/E4ZQYtZGEZw.jpg" alt="A frame from the video">
+      <div><div class="q">1.08</div><div class="w">A frame from the video<br><span style="color:var(--gy)">15 videos</span></div></div></div>
+    <div class="c3"><img src="img/K2awhoK7g-8.jpg" alt="A frame with a frozen subtitle">
+      <div><div class="q bad">0.76</div><div class="w">A frame with a frozen subtitle<br><span style="color:var(--gy)">13 videos</span></div></div></div>
+  </div></div>
+  <div class="foot"><b>What the number means.</b> Views in the first 28 days, divided by the views of the videos published just before and after it. <b>1.00 = the same as them.</b> 0.76 = a quarter fewer. This is the only fair way to compare a video from 2024 with one from this year.</div>
   <div class="pg">3</div>
 </div></div>
 
 <!-- 4 Uranus -->
 <div class="slide"><div class="in">
-  <div class="eye">1 of 6</div>
+  <div class="eye">Video 1 of 6 &nbsp;·&nbsp; 33,200 views per month come through this thumbnail</div>
   <h2>Uranus Core</h2>
   <div class="vlay">
-    <div class="covcol">
-      <div class="cov"><div class="cl">Cover now</div><img src="img/1clloQbvZ10.jpg" alt="Current cover"></div>
-      <div class="cov"><div class="cl">Cover proposed</div>
-        <div class="ph"><div class="t">draft pending</div>
-        <div class="d">Uranus grinning, the moons recoiling, smell lines</div></div></div>
+    <div class="covs">
+      <div class="cov"><div class="cl">Thumbnail now</div><img src="img/1clloQbvZ10.jpg" alt="Thumbnail now"></div>
+      <div class="cov"><div class="cl">Thumbnail new</div>
+        <div class="ph"><div class="t">drawing pending</div><div class="d">Uranus grinning, the moons scared, smell lines</div></div></div>
     </div>
     <div class="tbl"><table>
-      <tr><td class="k">Cover text</td><td class="strike">“I'm Uranus”</td><td class="chip">WHAT'S CRACKING, MOONS?</td></tr>
-      <tr><td class="k">Title</td><td colspan="2"><span class="newt">Uranus Core</span> &nbsp;<span style="font-size:1.3cqw;color:var(--gy);font-weight:700">kept as it is</span></td></tr>
-      <tr><td class="k">Why</td><td colspan="2">Most liked comment on the piece is that exact line, <b>1,072 likes</b>. Three of the top eight are the moons suffering.</td></tr>
-      <tr><td class="k">At stake</td><td colspan="2"><span class="num">33,200</span> views a month arrive through this cover</td></tr>
+      <tr><th>&nbsp;</th><th>Now</th><th>New</th></tr>
+      <tr><td class="k">Title</td><td>Uranus Core</td><td class="new">Uranus Core</td></tr>
+      <tr><td class="k">Thumbnail text</td><td class="old">“I'm Uranus”</td><td><span class="chip">WHAT'S CRACKING, MOONS?</span></td></tr>
+      <tr><td class="k">Why</td><td colspan="2">The most liked comment on this video is that same line, with <b>1,072 likes</b>. Three of the eight top comments are about the moons.</td></tr>
+      <tr><td class="k">Title kept</td><td colspan="2">“Core” is the name of a format. Its other video, Neptune Core, has <b>1.49 million views</b>.</td></tr>
     </table></div>
   </div>
   <div class="pg">4</div>
@@ -128,21 +146,19 @@ td.k{font-size:1.1cqw;font-weight:900;letter-spacing:.1cqw;text-transform:upperc
 
 <!-- 5 Neptune -->
 <div class="slide"><div class="in">
-  <div class="eye">2 of 6</div>
+  <div class="eye">Video 2 of 6 &nbsp;·&nbsp; 23,000 views per month come through this thumbnail</div>
   <h2>Neptune and the Kuiper Belt</h2>
   <div class="vlay">
-    <div class="covcol">
-      <div class="cov"><div class="cl">Cover now</div><img src="img/dKaRHLxpEe4.jpg" alt="Current cover"></div>
-      <div class="cov"><div class="cl">Cover proposed</div>
-        <div class="ph"><div class="t">draft pending</div>
-        <div class="d">Neptune with his collection, the asteroids alarmed</div></div></div>
+    <div class="covs">
+      <div class="cov"><div class="cl">Thumbnail now</div><img src="img/dKaRHLxpEe4.jpg" alt="Thumbnail now"></div>
+      <div class="cov"><div class="cl">Thumbnail new</div>
+        <div class="ph"><div class="t">no change</div><div class="d">this video gets a new title only</div></div></div>
     </div>
     <div class="tbl"><table>
-      <tr><td class="k">Cover text</td><td class="strike">“But that's not all Neptune”</td><td class="chip">A HEALTHY HOBBY</td></tr>
-      <tr><td class="k">Title now</td><td colspan="2" class="strike">Did you know that Neptune shaped the Kuiper Belt?</td></tr>
-      <tr><td class="k">Title new</td><td colspan="2"><span class="newt">How Neptune Built the Kuiper Belt</span></td></tr>
-      <tr><td class="k">Why</td><td colspan="2">“what is the kuiper belt” is a live search. <b>“Did you know that”</b> is four words nobody types.</td></tr>
-      <tr><td class="k">At stake</td><td colspan="2"><span class="num">23,000</span> views a month</td></tr>
+      <tr><th>&nbsp;</th><th>Now</th><th>New</th></tr>
+      <tr><td class="k">Title</td><td class="old">Did you know that Neptune shaped the Kuiper Belt?</td><td class="new">How Neptune Built the Kuiper Belt</td></tr>
+      <tr><td class="k">Thumbnail text</td><td class="old">“But that's not all Neptune”</td><td>no change</td></tr>
+      <tr><td class="k">Why</td><td colspan="2">People type <b>“what is the kuiper belt”</b>. Nobody types “did you know that”, and it takes the first four words of the title.</td></tr>
     </table></div>
   </div>
   <div class="pg">5</div>
@@ -150,20 +166,19 @@ td.k{font-size:1.1cqw;font-weight:900;letter-spacing:.1cqw;text-transform:upperc
 
 <!-- 6 Northern Lights -->
 <div class="slide"><div class="in">
-  <div class="eye">3 of 6</div>
+  <div class="eye">Video 3 of 6 &nbsp;·&nbsp; 14,400 views per month come through this thumbnail</div>
   <h2>Northern Lights</h2>
   <div class="vlay">
-    <div class="covcol">
-      <div class="cov"><div class="cl">Cover now</div><img src="img/E_2gKYlARhM.jpg" alt="Current cover"></div>
-      <div class="cov"><div class="cl">Cover proposed</div>
-        <div class="ph"><div class="t">no new cover</div><div class="d">title only, so the two changes can be told apart</div></div></div>
+    <div class="covs">
+      <div class="cov"><div class="cl">Thumbnail now</div><img src="img/E_2gKYlARhM.jpg" alt="Thumbnail now"></div>
+      <div class="cov"><div class="cl">Thumbnail new</div>
+        <div class="ph"><div class="t">no change</div><div class="d">this video gets a new title only</div></div></div>
     </div>
     <div class="tbl"><table>
-      <tr><td class="k">Cover text</td><td colspan="2" class="strike">“During a Solar maximum,”</td></tr>
-      <tr><td class="k">Title now</td><td colspan="2" class="strike">Why are the Northern Lights Everywhere?</td></tr>
-      <tr><td class="k">Title new</td><td colspan="2"><span class="newt">What's Causing the Northern Lights Everywhere</span></td></tr>
-      <tr><td class="k">Why</td><td colspan="2">People type <b>“what causes the northern lights”</b>, not “why are they everywhere”.</td></tr>
-      <tr><td class="k">At stake</td><td colspan="2"><span class="num">14,400</span> views a month</td></tr>
+      <tr><th>&nbsp;</th><th>Now</th><th>New</th></tr>
+      <tr><td class="k">Title</td><td class="old">Why are the Northern Lights Everywhere?</td><td class="new">What's Causing the Northern Lights Everywhere</td></tr>
+      <tr><td class="k">Thumbnail text</td><td class="old">“During a Solar maximum,”</td><td>no change</td></tr>
+      <tr><td class="k">Why</td><td colspan="2">People type <b>“what causes the northern lights”</b>. They do not type “why are they everywhere”.</td></tr>
     </table></div>
   </div>
   <div class="pg">6</div>
@@ -171,20 +186,20 @@ td.k{font-size:1.1cqw;font-weight:900;letter-spacing:.1cqw;text-transform:upperc
 
 <!-- 7 Venus -->
 <div class="slide"><div class="in">
-  <div class="eye">4 of 6</div>
+  <div class="eye">Video 4 of 6 &nbsp;·&nbsp; 14,100 views per month come through this thumbnail</div>
   <h2>Venus vs Mercury</h2>
   <div class="vlay">
-    <div class="covcol">
-      <div class="cov"><div class="cl">Cover now</div><img src="img/Irm9eOxCXFQ.jpg" alt="Current cover"></div>
-      <div class="cov"><div class="cl">Cover proposed</div>
-        <div class="ph"><div class="t">draft pending</div>
-        <div class="d">Venus and Mercury in one frame, one word</div></div></div>
+    <div class="covs">
+      <div class="cov"><div class="cl">Thumbnail now</div><img src="img/Irm9eOxCXFQ.jpg" alt="Thumbnail now"></div>
+      <div class="cov"><div class="cl">Thumbnail new</div>
+        <div class="ph"><div class="t">drawing pending</div><div class="d">Venus and Mercury in the same frame, one word</div></div></div>
     </div>
     <div class="tbl"><table>
-      <tr><td class="k">Cover text</td><td class="strike">“So come on, Superman”</td><td class="chip">PIPSQUEAK</td></tr>
-      <tr><td class="k">Title</td><td colspan="2"><span class="newt">Venus vs Mercury</span> &nbsp;<span style="font-size:1.3cqw;color:var(--gy);font-weight:700">kept as it is</span></td></tr>
-      <tr><td class="k">Why</td><td colspan="2"><b>“venus vs mercury solarballs”</b> is the second thing YouTube suggests. Renaming it would lose that. Mercury is not in the current cover.</td></tr>
-      <tr><td class="k">At stake</td><td colspan="2"><span class="num">14,100</span> views a month</td></tr>
+      <tr><th>&nbsp;</th><th>Now</th><th>New</th></tr>
+      <tr><td class="k">Title</td><td>Venus vs Mercury</td><td class="new">Venus vs Mercury</td></tr>
+      <tr><td class="k">Thumbnail text</td><td class="old">“So come on, Superman”</td><td><span class="chip">PIPSQUEAK</span></td></tr>
+      <tr><td class="k">Why</td><td colspan="2">Mercury is not in the thumbnail, and the whole video is Venus calling him small. “Pipsqueak” is the only word she says.</td></tr>
+      <tr><td class="k">Title kept</td><td colspan="2">When you type “venus vs mercury”, YouTube's second suggestion is <b>“venus vs mercury solarballs”</b>. People already look for this video by name.</td></tr>
     </table></div>
   </div>
   <div class="pg">7</div>
@@ -192,20 +207,19 @@ td.k{font-size:1.1cqw;font-weight:900;letter-spacing:.1cqw;text-transform:upperc
 
 <!-- 8 Moon -->
 <div class="slide"><div class="in">
-  <div class="eye">5 of 6</div>
+  <div class="eye">Video 5 of 6 &nbsp;·&nbsp; 10,900 views per month come through this thumbnail</div>
   <h2>Back to the Moon</h2>
   <div class="vlay">
-    <div class="covcol">
-      <div class="cov"><div class="cl">Cover now</div><img src="img/X8bUb_vz2dQ.jpg" alt="Current cover"></div>
-      <div class="cov"><div class="cl">Cover proposed</div>
-        <div class="ph"><div class="t">no new cover</div><div class="d">title only</div></div></div>
+    <div class="covs">
+      <div class="cov"><div class="cl">Thumbnail now</div><img src="img/X8bUb_vz2dQ.jpg" alt="Thumbnail now"></div>
+      <div class="cov"><div class="cl">Thumbnail new</div>
+        <div class="ph"><div class="t">no change</div><div class="d">this video gets a new title only</div></div></div>
     </div>
     <div class="tbl"><table>
-      <tr><td class="k">Cover text</td><td colspan="2" class="strike">“permanently shadowed regions”</td></tr>
-      <tr><td class="k">Title now</td><td colspan="2" class="strike">Are we going back to the MOON?!</td></tr>
-      <tr><td class="k">Title new</td><td colspan="2"><span class="newt">Why NASA Is Landing on the Moon's South Pole</span></td></tr>
-      <tr><td class="k">Why</td><td colspan="2">The question the piece asks itself. The video frames Artemis 2 as upcoming, so the title does not promise news.</td></tr>
-      <tr><td class="k">At stake</td><td colspan="2"><span class="num">10,900</span> views a month</td></tr>
+      <tr><th>&nbsp;</th><th>Now</th><th>New</th></tr>
+      <tr><td class="k">Title</td><td class="old">Are we going back to the MOON?!</td><td class="new">Why NASA Is Landing on the Moon's South Pole</td></tr>
+      <tr><td class="k">Thumbnail text</td><td class="old">“permanently shadowed regions”</td><td>no change</td></tr>
+      <tr><td class="k">Why</td><td colspan="2">This is the question the video itself asks: <b>“But why the south pole?”</b> It also stays true next year, because it does not promise news about a mission.</td></tr>
     </table></div>
   </div>
   <div class="pg">8</div>
@@ -213,140 +227,132 @@ td.k{font-size:1.1cqw;font-weight:900;letter-spacing:.1cqw;text-transform:upperc
 
 <!-- 9 Solar Flares -->
 <div class="slide"><div class="in">
-  <div class="eye">6 of 6</div>
+  <div class="eye">Video 6 of 6 &nbsp;·&nbsp; 5.7 million views in total, 4,700 per month today</div>
   <h2>Solar Flares, Part 1</h2>
   <div class="vlay">
-    <div class="covcol">
-      <div class="cov"><div class="cl">Cover now</div><img src="img/4W6D3PaUPX4.jpg" alt="Current cover"></div>
-      <div class="cov"><div class="cl">Cover proposed</div>
-        <div class="ph"><div class="t">draft pending</div>
-        <div class="d">The Sun firing the laser, as drawn at 0:10</div></div></div>
+    <div class="covs">
+      <div class="cov"><div class="cl">Thumbnail now</div><img src="img/4W6D3PaUPX4.jpg" alt="Thumbnail now"></div>
+      <div class="cov"><div class="cl">Thumbnail new</div>
+        <div class="ph"><div class="t">drawing pending</div><div class="d">The Sun firing the laser, as the video draws it at second 10</div></div></div>
     </div>
     <div class="tbl"><table>
-      <tr><td class="k">Cover text</td><td class="strike">“But, if a solar flare is accompanied by a”</td><td class="chip">THE SUN IS A DEADLY LASER</td></tr>
-      <tr><td class="k">Title now</td><td colspan="2" class="strike">Did you know that SOLAR FLARES... (Part 1)</td></tr>
-      <tr><td class="k">Title new</td><td colspan="2"><span class="newt">What Solar Flares Actually Look Like</span></td></tr>
-      <tr><td class="k">Why</td><td colspan="2">Four of the seven top comments say that line. About <b>6,500 likes</b> of it, written by the audience.</td></tr>
-      <tr><td class="k">At stake</td><td colspan="2"><span class="num">5.7 M</span> views in total, still pulling 4,700 a month</td></tr>
+      <tr><th>&nbsp;</th><th>Now</th><th>New</th></tr>
+      <tr><td class="k">Title</td><td class="old">Did you know that SOLAR FLARES (Part 1)</td><td class="new">What Solar Flares Actually Look Like</td></tr>
+      <tr><td class="k">Thumbnail text</td><td class="old">“But, if a solar flare is accompanied by a”</td><td><span class="chip">THE SUN IS A DEADLY LASER</span></td></tr>
+      <tr><td class="k">Why</td><td colspan="2">Four of the seven top comments write that same sentence, about <b>6,500 likes</b> between them. The audience wrote it, not us.</td></tr>
     </table></div>
   </div>
   <div class="pg">9</div>
 </div></div>
 
-<!-- 10 split -->
+<!-- 10 the experiment -->
 <div class="slide"><div class="in">
-  <div class="eye">The six, split in two</div>
-  <h2>So the title and the cover can be told apart</h2>
-  <div class="mid"><table>
-    <tr><th>Group</th><th>Pieces</th><th>Views a month</th><th>What it measures</th></tr>
-    <tr><td><b style="color:var(--ro)">New title and new cover</b></td>
-        <td>Uranus Core, Venus vs Mercury, Solar Flares</td>
-        <td><span class="num">52,000</span></td>
-        <td>how often a shown piece is clicked</td></tr>
-    <tr><td><b style="color:var(--ve)">New title only</b></td>
-        <td>Neptune, Northern Lights, Back to the Moon</td>
-        <td><span class="num">48,300</span></td>
-        <td>how often a piece is shown in search</td></tr>
-  </table></div>
-  <div class="note">Balanced on traffic on purpose, so one big piece does not carry the reading.</div>
+  <div class="eye">How we will know if it worked</div>
+  <h2>Three videos get a new thumbnail. Three get only a new title.</h2>
+  <table style="margin-bottom:1.4cqw">
+    <tr><th>Group</th><th>Videos</th><th>Views per month</th><th>What it tells us</th></tr>
+    <tr><td style="color:var(--ro);font-weight:900">New thumbnail and new title</td>
+        <td>Uranus Core, Venus vs Mercury, Solar Flares</td><td><span class="n">52,000</span></td>
+        <td>how many people click when they see it</td></tr>
+    <tr><td style="color:var(--ve);font-weight:900">New title only</td>
+        <td>Neptune, Northern Lights, Back to the Moon</td><td><span class="n">48,300</span></td>
+        <td>how many times YouTube shows it in search</td></tr>
+  </table>
+  <div class="time">
+    <div class="tstep"><div class="d">Day 0</div><div class="w">Write down, for all six: how many times YouTube showed them, how many clicks, how many views, in the 28 days before. <b>All six change on the same day.</b></div></div>
+    <div class="tstep"><div class="d">Day 14</div><div class="w">Clicks per hundred times shown, on the pages where the thumbnail is visible, against each video's own 28 days before.</div></div>
+    <div class="tstep"><div class="d">Day 28</div><div class="w">Views of the last 28 days against the 28 days before. Read on the six together, never on one video alone.</div></div>
+  </div>
+  <div class="rule">If 4 of the 6 get more clicks by day 28, we use this way of making thumbnails from then on. If 3 or fewer, we stop and write down why.</div>
   <div class="pg">10</div>
 </div></div>
 
-<!-- 11 baseline -->
+<!-- 11 -->
 <div class="slide"><div class="in">
-  <div class="eye">On the day of the change</div>
-  <div class="mid"><div class="strip">Impressions, click rate and views of the previous 28 days,
-    written down for all six.<br><br>Without that there is nothing to compare against afterwards.</div></div>
+  <div class="eye">Part two</div>
+  <div class="mid"><div>
+    <h1>The next three<br>videos</h1>
+    <div style="font-size:2cqw;font-weight:800;margin-top:1.3cqw">Each one comes from three places: what people search, what the audience says, and what the channel already does well.</div>
+  </div></div>
   <div class="pg">11</div>
 </div></div>
 
 <!-- 12 -->
 <div class="slide"><div class="in">
-  <div class="eye">Part two</div>
-  <div class="mid"><div>
-    <h1>Three pieces<br>that don't exist yet</h1>
-    <div class="sub" style="font-size:2cqw;margin-top:1.4cqw">Each one sits where search, the audience and the channel overlap.</div>
+  <div class="eye">Next video 1</div>
+  <div class="mid"><div class="map">
+    <div class="ins">
+      <div class="b" style="border-color:var(--ro)"><div class="t" style="color:var(--ro)">What people search</div>
+        <div class="d">Type “solarballs” on YouTube and <b>6 of the 8 suggestions</b> are <i>react to</i>: earth, neptune, earthlings, iris, broken au, moons</div></div>
+      <div class="b" style="border-color:var(--na)"><div class="t" style="color:var(--na)">What the audience says</div>
+        <div class="d">One comment asking “which character next?” got <b>650 replies</b></div></div>
+      <div class="b" style="border-color:var(--ve)"><div class="t" style="color:var(--ve)">What the channel has</div>
+        <div class="d">Nothing. No video answers this search</div></div>
+    </div>
+    <div class="toarr">&#9654;</div>
+    <div class="out">
+      <div class="ttl">SolarBalls Reacts To</div>
+      <div class="exp"><div class="t">What we expect</div><div class="d">Comments. This is the kind of video people answer.</div></div>
+      <div class="exp"><div class="t">Still to decide</div><div class="d">React to what fans make, or to another channel.</div></div>
+    </div>
   </div></div>
   <div class="pg">12</div>
 </div></div>
 
 <!-- 13 -->
 <div class="slide"><div class="in">
-  <span class="pur" style="background:var(--ve)">Purpose: conversation</span>
-  <h2>SolarBalls Reacts To</h2>
-  <div class="vgrid">
-    <svg class="venn" viewBox="0 0 420 326" role="img" aria-label="Search, audience and channel overlapping">
-      <circle cx="150" cy="120" r="95" fill="#C01818" fill-opacity=".14" stroke="#C01818" stroke-width="4"/>
-      <circle cx="270" cy="120" r="95" fill="#E07B00" fill-opacity=".14" stroke="#E07B00" stroke-width="4"/>
-      <circle cx="210" cy="216" r="95" fill="#1A6B4A" fill-opacity=".14" stroke="#1A6B4A" stroke-width="4"/>
-      <text x="92" y="30" fill="#C01818" font-family="Figtree" font-weight="900" font-size="17">SEARCH</text>
-      <text x="244" y="30" fill="#E07B00" font-family="Figtree" font-weight="900" font-size="17">AUDIENCE</text>
-      <text x="162" y="318" fill="#1A6B4A" font-family="Figtree" font-weight="900" font-size="17">CHANNEL</text>
-    </svg>
-    <table>
-      <tr><td class="k" style="color:var(--ro)">Search</td><td><b>6 of the 8</b> suggestions for “solarballs” are <i>react to</i>: earth, neptune, earthlings, iris, broken au, moons</td></tr>
-      <tr><td class="k" style="color:var(--na)">Audience</td><td>“Which character next?” drew <b>650 replies</b> on one comment</td></tr>
-      <tr><td class="k" style="color:var(--ve)">Channel</td><td>No piece exists for it</td></tr>
-      <tr><td class="k">Open</td><td>React to fan work, or to another channel</td></tr>
-    </table>
-  </div>
+  <div class="eye">Next video 2</div>
+  <div class="mid"><div class="map">
+    <div class="ins">
+      <div class="b" style="border-color:var(--ro)"><div class="t" style="color:var(--ro)">What people search</div>
+        <div class="d"><b>5 suggestions</b> about the same thing: uranus smells like farts, like rotten eggs, smells bad, why does uranus smell so bad, uranus stinks</div></div>
+      <div class="b" style="border-color:var(--na)"><div class="t" style="color:var(--na)">What the audience says</div>
+        <div class="d">Uranus already says it in the Core video: <b>“I absolutely stink”</b></div></div>
+      <div class="b" style="border-color:var(--ve)"><div class="t" style="color:var(--ve)">What the channel has</div>
+        <div class="d">The name question is already covered by another video. <b>The smell is not.</b></div></div>
+    </div>
+    <div class="toarr">&#9654;</div>
+    <div class="out">
+      <div class="ttl">Why Uranus Smells So Bad</div>
+      <div class="exp"><div class="t">What we expect</div><div class="d">New viewers, from search.</div></div>
+      <div class="exp"><div class="t">Why it is safe</div><div class="d">The science, the joke and the line already exist in the show.</div></div>
+    </div>
+  </div></div>
   <div class="pg">13</div>
 </div></div>
 
 <!-- 14 -->
 <div class="slide"><div class="in">
-  <span class="pur" style="background:var(--ro)">Purpose: reach</span>
-  <h2>Why Uranus Smells So Bad</h2>
-  <div class="vgrid">
-    <svg class="venn" viewBox="0 0 420 326" role="img" aria-label="Search, audience and channel overlapping">
-      <circle cx="150" cy="120" r="95" fill="#C01818" fill-opacity=".14" stroke="#C01818" stroke-width="4"/>
-      <circle cx="270" cy="120" r="95" fill="#E07B00" fill-opacity=".14" stroke="#E07B00" stroke-width="4"/>
-      <circle cx="210" cy="216" r="95" fill="#1A6B4A" fill-opacity=".14" stroke="#1A6B4A" stroke-width="4"/>
-      <text x="92" y="30" fill="#C01818" font-family="Figtree" font-weight="900" font-size="17">SEARCH</text>
-      <text x="244" y="30" fill="#E07B00" font-family="Figtree" font-weight="900" font-size="17">AUDIENCE</text>
-      <text x="162" y="318" fill="#1A6B4A" font-family="Figtree" font-weight="900" font-size="17">CHANNEL</text>
-    </svg>
-    <table>
-      <tr><td class="k" style="color:var(--ro)">Search</td><td><b>5 live suggestions</b>: smells like farts, like rotten eggs, smells bad, why does it smell so bad, stinks</td></tr>
-      <tr><td class="k" style="color:var(--na)">Audience</td><td>Uranus already says it: <i>“I absolutely stink”</i></td></tr>
-      <tr><td class="k" style="color:var(--ve)">Channel</td><td>Never made. The name question is already covered by an existing piece</td></tr>
-    </table>
-  </div>
+  <div class="eye">Next video 3</div>
+  <div class="mid"><div class="map">
+    <div class="ins">
+      <div class="b" style="border-color:var(--ro)"><div class="t" style="color:var(--ro)">What people search</div>
+        <div class="d"><b>“biggest planet vs smallest star”</b> is the first suggestion for two different searches</div></div>
+      <div class="b" style="border-color:var(--na)"><div class="t" style="color:var(--na)">What the audience says</div>
+        <div class="d">“planet balls size comparison” is also a live search</div></div>
+      <div class="b" style="border-color:var(--ve)"><div class="t" style="color:var(--ve)">What the channel has</div>
+        <div class="d">This is its best form. A plane next to the solar system got <b>10.9 million views</b>, 8 times its neighbours</div></div>
+    </div>
+    <div class="toarr">&#9654;</div>
+    <div class="out">
+      <div class="ttl">Biggest Planet vs Smallest Star</div>
+      <div class="exp"><div class="t">What we expect</div><div class="d">New viewers. Short, no dialogue, one size comparison.</div></div>
+      <div class="exp"><div class="t">Why this one</div><div class="d">The search and the channel's best form are the same thing.</div></div>
+    </div>
+  </div></div>
   <div class="pg">14</div>
 </div></div>
 
 <!-- 15 -->
 <div class="slide"><div class="in">
-  <span class="pur" style="background:var(--ro)">Purpose: reach</span>
-  <h2>Biggest Planet vs Smallest Star</h2>
-  <div class="vgrid">
-    <svg class="venn" viewBox="0 0 420 326" role="img" aria-label="Search, audience and channel overlapping">
-      <circle cx="150" cy="120" r="95" fill="#C01818" fill-opacity=".14" stroke="#C01818" stroke-width="4"/>
-      <circle cx="270" cy="120" r="95" fill="#E07B00" fill-opacity=".14" stroke="#E07B00" stroke-width="4"/>
-      <circle cx="210" cy="216" r="95" fill="#1A6B4A" fill-opacity=".14" stroke="#1A6B4A" stroke-width="4"/>
-      <text x="92" y="30" fill="#C01818" font-family="Figtree" font-weight="900" font-size="17">SEARCH</text>
-      <text x="244" y="30" fill="#E07B00" font-family="Figtree" font-weight="900" font-size="17">AUDIENCE</text>
-      <text x="162" y="318" fill="#1A6B4A" font-family="Figtree" font-weight="900" font-size="17">CHANNEL</text>
-    </svg>
-    <table>
-      <tr><td class="k" style="color:var(--ro)">Search</td><td><b>First suggestion</b> for two different searches: “biggest planet vs” and “planet vs star”</td></tr>
-      <tr><td class="k" style="color:var(--na)">Audience</td><td>“planet balls size comparison” is a live search</td></tr>
-      <tr><td class="k" style="color:var(--ve)">Channel</td><td>The strongest form on this channel: a plane against the solar system did <b>8x</b> and 10.9 M views</td></tr>
-    </table>
-  </div>
-  <div class="pg">15</div>
-</div></div>
-
-<!-- 16 -->
-<div class="slide"><div class="in">
   <div class="eye">Pending</div>
-  <h2>Three open questions</h2>
+  <h2>Three things to agree on</h2>
   <div class="mid"><table>
-    <tr><td class="k" style="width:8%">1</td><td>Whether the channel uses a joke the audience wrote: <b>“the sun is a deadly laser”</b> is an internet meme, not the show's words</td></tr>
-    <tr><td class="k">2</td><td><b>“Super Saiyan”</b> is a Dragon Ball reference. It is the show's own line, said on the channel</td></tr>
-    <tr><td class="k">3</td><td>Whether a reaction piece reacts to fan work or to another channel</td></tr>
+    <tr><td class="k" style="width:7%">1</td><td>“The sun is a deadly laser” is a joke the audience writes, not a line from the show. Can the channel use it?</td></tr>
+    <tr><td class="k">2</td><td>“Super Saiyan” is from Dragon Ball. The show already says it in the video.</td></tr>
+    <tr><td class="k">3</td><td>The reaction video: react to what fans make, or to another channel?</td></tr>
   </table></div>
-  <div class="pg">16</div>
+  <div class="pg">15</div>
 </div></div>
 
 </body></html>
